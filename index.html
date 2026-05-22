@@ -626,6 +626,7 @@
         --voter-sas: #7a64b8;
         --voter-jen: #c97a5e;
         --voter-sam: #b39414;
+        --voter-observer: #6e6e7a;
     }
 
     /* Chip strip placed inside the app-meta-row */
@@ -742,6 +743,37 @@
         display: grid;
         grid-template-columns: repeat(2, 1fr);
         gap: clamp(0.4rem, 0.8vw, 0.7rem);
+    }
+    .voter-modal-divider {
+        margin: clamp(0.7rem, 1.5vh, 1rem) 0 clamp(0.4rem, 0.8vh, 0.6rem);
+        font-family: var(--font-mono);
+        font-size: var(--tiny-size);
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--ink-3);
+        text-align: center;
+        display: flex;
+        align-items: center;
+        gap: 0.7em;
+    }
+    .voter-modal-divider::before,
+    .voter-modal-divider::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: var(--rule);
+    }
+    .voter-btn.observer-btn {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 0.6em;
+        --vc: var(--voter-observer);
+        font-weight: 500;
+    }
+    .voter-btn.observer-btn .vb-sub {
+        color: var(--vc);
     }
     .voter-btn {
         font-family: var(--font-body);
@@ -886,6 +918,10 @@
                 <button class="voter-btn" data-voter="sas"><span>Sasha</span><span class="vb-sub">Sas</span></button>
                 <button class="voter-btn" data-voter="jen"><span>Jenny</span><span class="vb-sub">Jen</span></button>
                 <button class="voter-btn" data-voter="sam"><span>Sam</span><span class="vb-sub">Sam</span></button>
+            </div>
+            <div class="voter-modal-divider">or</div>
+            <div class="voter-modal-buttons">
+                <button class="voter-btn observer-btn" data-voter="observer"><span>Just observing</span><span class="vb-sub">no vote</span></button>
             </div>
         </div>
     </div>
@@ -1687,6 +1723,12 @@
         }
 
         applyIdentity() {
+            if (this.me === 'observer') {
+                this.identityName.textContent = 'Observing';
+                this.identityBadge.style.setProperty('--id-color', 'var(--voter-observer)');
+                this.identityBadge.classList.remove('hidden');
+                return;
+            }
             const voter = VOTERS.find(v => v.id === this.me);
             if (!voter) return;
             this.identityName.textContent = voter.name;
