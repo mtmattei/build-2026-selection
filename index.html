@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microsoft Build 2026 — Uno App Showcase Selection Catalog</title>
+
+    <!-- Notebook Tabs preset: Bodoni Moda (editorial display) + DM Sans (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+
+    <style>
+    /* ===========================================
+       THEME — Notebook Tabs (editorial paper-card on dark)
+       Tabs are color-coded per section.
+       =========================================== */
+    :root {
+        --bg-outer: #232323;
+        --bg-outer-2: #1a1a1a;
+        --bg-page: #f4f1e8;
+        --bg-page-edge: #ebe6d8;
+        --ink: #18181b;
+        --ink-2: #4a4a52;
+        --ink-3: #8a8a92;
+        --rule: rgba(24,24,27,0.12);
+        --rule-soft: rgba(24,24,27,0.06);
+
+        /* Section tab colors */
+        --tab-enterprise: #6fb39a;   /* deep mint */
+        --tab-consumer:   #a48cd8;   /* dusty lavender */
+        --tab-controls:   #e89e8e;   /* terracotta */
+
+        --tab-enterprise-soft: #c3e0d4;
+        --tab-consumer-soft:   #d8ccef;
+        --tab-controls-soft:   #f5cfc4;
+
+        --font-display: 'Bodoni Moda', 'Times New Roman', serif;
+        --font-body:    'DM Sans', system-ui, sans-serif;
+        --font-mono:    'JetBrains Mono', ui-monospace, monospace;
+
+        --title-size: clamp(1.5rem, 4.4vw, 3.4rem);
+        --h2-size:    clamp(1.1rem, 2.6vw, 2rem);
+        --eyebrow-size: clamp(0.62rem, 0.9vw, 0.8rem);
+        --body-size:  clamp(0.72rem, 1.1vw, 0.95rem);
+        --tiny-size:  clamp(0.6rem,  0.85vw, 0.78rem);
+
+        --slide-padding: clamp(0.9rem, 2.4vw, 2.2rem);
+        --content-gap: clamp(0.5rem, 1.2vw, 1rem);
+        --element-gap: clamp(0.3rem, 0.7vw, 0.7rem);
+
+        --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+        --duration: 0.55s;
+    }
+
+    /* ===========================================
+       BASE STYLES
+       =========================================== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: var(--font-body);
+        color: var(--ink);
+        background: var(--bg-outer);
+        background-image:
+            radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.04), transparent 60%),
+            linear-gradient(180deg, var(--bg-outer) 0%, var(--bg-outer-2) 100%);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+    }
+
+    /* --- viewport-base.css (mandatory, copied verbatim) --- */
+    html, body { height: 100%; overflow-x: hidden; }
+    html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+    .slide {
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        overflow: hidden;
+        scroll-snap-align: start;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+    }
+    .slide-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        max-height: 100%;
+        overflow: hidden;
+        padding: var(--slide-padding);
+    }
+    .card, .container, .content-box {
+        max-width: min(94vw, 1320px);
+        max-height: min(90vh, 800px);
+    }
+    img, .image-container {
+        max-width: 100%;
+        max-height: min(60vh, 520px);
+        object-fit: contain;
+    }
+
+    @media (max-height: 700px) {
+        :root {
+            --slide-padding: clamp(0.6rem, 1.8vw, 1.4rem);
+            --content-gap: clamp(0.35rem, 1vw, 0.7rem);
+            --title-size: clamp(1.2rem, 3.8vw, 2.4rem);
+            --h2-size: clamp(0.95rem, 2.2vw, 1.6rem);
+        }
+    }
+    @media (max-height: 600px) {
+        :root {
+            --slide-padding: clamp(0.4rem, 1.4vw, 1rem);
+            --content-gap: clamp(0.25rem, 0.8vw, 0.55rem);
+            --title-size: clamp(1rem, 3.4vw, 1.8rem);
+            --body-size: clamp(0.68rem, 1vw, 0.85rem);
+        }
+        .nav-dots, .keyboard-hint, .decorative { display: none; }
+    }
+    @media (max-width: 600px) {
+        :root { --title-size: clamp(1.1rem, 6vw, 2rem); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.2s !important;
+        }
+        html { scroll-behavior: auto; }
+    }
+
+    /* ===========================================
+       PAPER CARD (the notebook page)
+       =========================================== */
+    .page {
+        position: relative;
+        background: var(--bg-page);
+        background-image:
+            linear-gradient(180deg, rgba(255,255,255,0.6) 0%, transparent 8%),
+            linear-gradient(0deg, rgba(0,0,0,0.04) 0%, transparent 6%);
+        border-radius: 4px;
+        box-shadow:
+            0 1px 0 rgba(255,255,255,0.04),
+            0 30px 60px -20px rgba(0,0,0,0.6),
+            0 10px 30px -10px rgba(0,0,0,0.4);
+        width: min(94vw, 1320px);
+        height: min(88vh, 800px);
+        max-height: 88dvh;
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    /* Binder holes on the LEFT inside-edge of the page */
+    .page::before {
+        content: '';
+        position: absolute;
+        left: clamp(10px, 1.5vw, 22px);
+        top: 0; bottom: 0;
+        width: clamp(10px, 1.4vw, 18px);
+        background-image: radial-gradient(circle, rgba(0,0,0,0.18) 35%, transparent 38%);
+        background-size: 100% clamp(70px, 12vh, 110px);
+        background-repeat: repeat-y;
+        background-position: 0 clamp(20px, 4vh, 40px);
+        opacity: 0.65;
+        pointer-events: none;
+    }
+
+    /* Page texture (very subtle grain) */
+    .page::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image:
+            radial-gradient(circle at 30% 20%, rgba(0,0,0,0.025) 0, transparent 40%),
+            radial-gradient(circle at 80% 80%, rgba(0,0,0,0.02) 0, transparent 50%);
+        pointer-events: none;
+    }
+
+    /* Section tab strip (right edge) */
+    .tabs {
+        position: absolute;
+        top: clamp(40px, 6vh, 70px);
+        right: calc(-1 * clamp(18px, 1.6vw, 26px));
+        display: flex;
+        flex-direction: column;
+        gap: clamp(6px, 0.8vh, 10px);
+        z-index: 4;
+    }
+    .tab {
+        background: var(--tab-color, #ccc);
+        color: var(--ink);
+        font-family: var(--font-body);
+        font-weight: 700;
+        font-size: clamp(0.55rem, 0.95vh, 0.72rem);
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        writing-mode: vertical-rl;
+        text-orientation: mixed;
+        padding: clamp(14px, 2vh, 24px) clamp(7px, 0.9vw, 10px);
+        border-radius: 0 6px 6px 0;
+        box-shadow: 0 4px 10px -2px rgba(0,0,0,0.35);
+        cursor: pointer;
+        user-select: none;
+        opacity: 0.55;
+        transform: translateX(0);
+        transition: opacity 0.25s ease, transform 0.25s ease;
+        border: none;
+        outline: none;
+    }
+    .tab[data-section="enterprise"] { --tab-color: var(--tab-enterprise); }
+    .tab[data-section="consumer"]   { --tab-color: var(--tab-consumer); }
+    .tab[data-section="controls"]   { --tab-color: var(--tab-controls); }
+
+    .tab:hover {
+        opacity: 0.95;
+        transform: translateX(clamp(4px, 0.4vw, 8px));
+    }
+    .tab.active {
+        opacity: 1;
+        transform: translateX(clamp(8px, 0.8vw, 14px));
+        box-shadow: 0 6px 14px -2px rgba(0,0,0,0.5);
+    }
+
+    /* Page inner content (offset for binder holes + tabs) */
+    .page-inner {
+        flex: 1;
+        padding: clamp(1rem, 2.4vh, 2rem)
+                 clamp(1.4rem, 3vw, 3rem)
+                 clamp(1rem, 2.4vh, 2rem)
+                 clamp(2.4rem, 4.5vw, 4.5rem);
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        position: relative;
+        z-index: 2;
+    }
+
+    /* ===========================================
+       TITLE SLIDE
+       =========================================== */
+    .title-slide .page-inner {
+        justify-content: center;
+        align-items: flex-start;
+    }
+    .title-eyebrow {
+        font-family: var(--font-mono);
+        font-size: var(--tiny-size);
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--ink-3);
+        margin-bottom: clamp(0.6rem, 1.2vh, 1rem);
+    }
+    .title-main {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: clamp(2rem, 6vw, 5.5rem);
+        line-height: 1.02;
+        color: var(--ink);
+        letter-spacing: -0.02em;
+        max-width: 22ch;
+    }
+    .title-main em {
+        font-style: italic;
+        font-weight: 400;
+        color: var(--ink-2);
+    }
+    .title-sub {
+        margin-top: clamp(1rem, 2vh, 1.6rem);
+        font-family: var(--font-body);
+        font-size: clamp(0.9rem, 1.4vw, 1.15rem);
+        color: var(--ink-2);
+        max-width: 60ch;
+        line-height: 1.5;
+    }
+    .title-meta-row {
+        margin-top: clamp(1.5rem, 3vh, 2.5rem);
+        display: flex;
+        gap: clamp(1.5rem, 3vw, 3rem);
+        flex-wrap: wrap;
+    }
+    .title-meta {
+        font-family: var(--font-mono);
+        font-size: var(--tiny-size);
+        color: var(--ink-3);
+        letter-spacing: 0.08em;
+    }
+    .title-meta strong {
+        display: block;
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: clamp(1.4rem, 2.6vw, 2.2rem);
+        color: var(--ink);
+        margin-bottom: 0.15em;
+        letter-spacing: -0.02em;
+    }
+
+    /* ===========================================
+       SECTION DIVIDER SLIDE
+       =========================================== */
+    .divider .page-inner {
+        justify-content: center;
+        gap: clamp(0.6rem, 1.4vh, 1.2rem);
+    }
+    .divider-eyebrow {
+        font-family: var(--font-mono);
+        font-size: var(--tiny-size);
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--ink-3);
+    }
+    .divider-title {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: clamp(3rem, 9vw, 7rem);
+        line-height: 0.95;
+        letter-spacing: -0.03em;
+    }
+    .divider-count {
+        font-family: var(--font-display);
+        font-style: italic;
+        font-weight: 400;
+        font-size: clamp(1.4rem, 3vw, 2.4rem);
+        color: var(--ink-2);
+    }
+    .divider-desc {
+        margin-top: clamp(0.6rem, 1.4vh, 1rem);
+        font-size: clamp(0.85rem, 1.3vw, 1.05rem);
+        color: var(--ink-2);
+        max-width: 56ch;
+        line-height: 1.55;
+    }
+    .divider-swatch {
+        width: clamp(60px, 8vw, 110px);
+        height: clamp(5px, 0.8vh, 9px);
+        border-radius: 999px;
+        margin-bottom: clamp(0.4rem, 1vh, 0.8rem);
+    }
+
+    /* ===========================================
+       APP SLIDE LAYOUT
+       =========================================== */
+    .app .page-inner {
+        gap: clamp(0.6rem, 1.2vh, 1rem);
+    }
+
+    /* Top strip: section eyebrow + counter + app name + badges */
+    .app-header {
+        display: flex;
+        flex-direction: column;
+        gap: clamp(0.2rem, 0.6vh, 0.4rem);
+    }
+    .app-meta-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 1rem;
+        border-bottom: 1px solid var(--rule);
+        padding-bottom: clamp(0.3rem, 0.6vh, 0.5rem);
+    }
+    .app-eyebrow {
+        font-family: var(--font-mono);
+        font-size: var(--eyebrow-size);
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--ink-2);
+        display: flex;
+        align-items: center;
+        gap: 0.6em;
+    }
+    .app-eyebrow .dot {
+        display: inline-block;
+        width: 0.55em;
+        height: 0.55em;
+        border-radius: 50%;
+        background: var(--accent, var(--ink-3));
+    }
+    .app-counter {
+        font-family: var(--font-mono);
+        font-size: var(--eyebrow-size);
+        color: var(--ink-3);
+        letter-spacing: 0.1em;
+    }
+    .app-name-row {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+    .app-name {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: var(--title-size);
+        line-height: 1;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+    }
+    .app-badges {
+        display: flex;
+        gap: clamp(0.35rem, 0.6vw, 0.55rem);
+        flex-wrap: wrap;
+    }
+    .badge {
+        font-family: var(--font-mono);
+        font-size: var(--tiny-size);
+        padding: clamp(0.18rem, 0.35vh, 0.3rem) clamp(0.5rem, 0.7vw, 0.7rem);
+        border-radius: 999px;
+        border: 1px solid var(--rule);
+        background: rgba(255,255,255,0.5);
+        color: var(--ink-2);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+    .badge.status-complete { background: #d8efde; color: #1f5d3a; border-color: #b3dfc0; }
+    .badge.status-review   { background: #fbe6c5; color: #6c4a12; border-color: #e9cf9a; }
+    .badge.status-inprogress { background: #d6e6f7; color: #1d4471; border-color: #aac8e8; }
+    .badge.complexity-easy   { color: #2c5d2c; }
+    .badge.complexity-medium { color: #6a4810; }
+    .badge.complexity-hard   { color: #6e1f1f; }
+    .badge.responsive { background: #e0eef2; color: #1f4c5c; border-color: #b8d8df; }
+    .badge.external, .badge.remote { background: #ece6f2; color: #432e6b; border-color: #cfbfe2; }
+
+    /* Two-column body */
+    .app-body {
+        display: grid;
+        grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+        gap: clamp(0.8rem, 2vw, 1.8rem);
+        flex: 1;
+        min-height: 0;
+        align-items: stretch;
+    }
+    @media (max-width: 720px) {
+        .app-body { grid-template-columns: 1fr; }
+    }
+
+    .app-shot {
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        min-height: 0;
+    }
+    .app-shot img {
+        max-width: 100%;
+        max-height: 100%;
+        height: auto;
+        width: auto;
+        object-fit: contain;
+        border-radius: 3px;
+    }
+
+    /* Placeholder (no-screenshot) */
+    .app-shot.placeholder {
+        background:
+            repeating-linear-gradient(45deg,
+                rgba(0,0,0,0.04) 0 8px,
+                transparent 8px 18px),
+            #faf7ec;
+        border-style: dashed;
+        flex-direction: column;
+        gap: clamp(0.3rem, 0.6vh, 0.5rem);
+        color: var(--ink-3);
+        font-family: var(--font-mono);
+        text-align: center;
+        padding: clamp(0.8rem, 2vh, 1.4rem);
+    }
+    .app-shot.placeholder .ph-icon {
+        font-family: var(--font-display);
+        font-style: italic;
+        font-size: clamp(2rem, 5vw, 3.2rem);
+        color: var(--ink-2);
+        opacity: 0.6;
+        line-height: 1;
+    }
+    .app-shot.placeholder .ph-text {
+        font-size: var(--tiny-size);
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+    }
+    .app-shot.placeholder .ph-sub {
+        font-family: var(--font-body);
+        font-size: var(--tiny-size);
+        max-width: 28ch;
+        line-height: 1.4;
+        color: var(--ink-2);
+    }
+
+    .app-text {
+        display: flex;
+        flex-direction: column;
+        gap: clamp(0.45rem, 1vh, 0.85rem);
+        min-height: 0;
+        overflow: hidden;
+    }
+    .app-summary {
+        font-family: var(--font-display);
+        font-style: italic;
+        font-weight: 400;
+        font-size: clamp(0.9rem, 1.4vw, 1.15rem);
+        line-height: 1.4;
+        color: var(--ink);
+    }
+    .field {
+        display: flex;
+        flex-direction: column;
+        gap: clamp(0.15rem, 0.4vh, 0.3rem);
+    }
+    .field-label {
+        font-family: var(--font-mono);
+        font-size: var(--tiny-size);
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--accent, var(--ink-3));
+        display: flex;
+        align-items: center;
+        gap: 0.4em;
+    }
+    .field-label::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: var(--rule-soft);
+    }
+    .field ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: clamp(0.12rem, 0.35vh, 0.25rem);
+    }
+    .field li {
+        font-size: var(--body-size);
+        line-height: 1.4;
+        color: var(--ink);
+        position: relative;
+        padding-left: 1em;
+    }
+    .field li::before {
+        content: '·';
+        position: absolute;
+        left: 0;
+        color: var(--accent, var(--ink-3));
+        font-weight: 700;
+    }
+    .field.concerns li::before {
+        content: '!';
+        font-family: var(--font-mono);
+        font-size: 0.85em;
+        color: #b04428;
+    }
+
+    .chip-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: clamp(0.25rem, 0.5vw, 0.45rem);
+    }
+    .chip {
+        font-family: var(--font-mono);
+        font-size: var(--tiny-size);
+        padding: clamp(0.16rem, 0.32vh, 0.28rem) clamp(0.45rem, 0.65vw, 0.65rem);
+        border-radius: 4px;
+        background: rgba(0,0,0,0.05);
+        color: var(--ink);
+        border: 1px solid var(--rule);
+        white-space: nowrap;
+    }
+
+    /* ===========================================
+       CLOSING SLIDE
+       =========================================== */
+    .closing .page-inner {
+        justify-content: center;
+        gap: clamp(0.8rem, 1.6vh, 1.2rem);
+    }
+    .closing-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(0.6rem, 1.2vw, 1rem);
+        margin-top: clamp(0.6rem, 1.5vh, 1rem);
+    }
+    @media (max-width: 720px) {
+        .closing-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .stat {
+        border-left: 3px solid var(--ink);
+        padding: clamp(0.3rem, 0.8vh, 0.6rem) clamp(0.5rem, 1vw, 0.8rem);
+    }
+    .stat-num {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+        line-height: 1;
+        letter-spacing: -0.02em;
+    }
+    .stat-label {
+        font-family: var(--font-mono);
+        font-size: var(--tiny-size);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ink-2);
+        margin-top: 0.3em;
+    }
+    .closing-list {
+        margin-top: clamp(0.6rem, 1.4vh, 1rem);
+        display: flex;
+        flex-direction: column;
+        gap: clamp(0.25rem, 0.5vh, 0.45rem);
+    }
+    .closing-list .field-label { margin-bottom: 0.3em; }
+
+    /* ===========================================
+       PROGRESS BAR + KEYBOARD HINT
+       =========================================== */
+    .progress-bar {
+        position: fixed;
+        top: 0; left: 0;
+        height: 3px;
+        background: linear-gradient(90deg, var(--tab-enterprise), var(--tab-consumer), var(--tab-controls));
+        width: 0;
+        z-index: 100;
+        transition: width 0.18s ease;
+    }
+    .keyboard-hint {
+        position: fixed;
+        bottom: clamp(10px, 1.5vh, 18px);
+        left: 50%;
+        transform: translateX(-50%);
+        font-family: var(--font-mono);
+        font-size: var(--tiny-size);
+        color: rgba(255,255,255,0.4);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        pointer-events: none;
+        z-index: 90;
+    }
+    .keyboard-hint kbd {
+        font-family: inherit;
+        padding: 0.12em 0.4em;
+        margin: 0 0.15em;
+        border: 1px solid rgba(255,255,255,0.2);
+        border-radius: 3px;
+        background: rgba(255,255,255,0.05);
+    }
+
+    /* ===========================================
+       REVEAL ANIMATIONS
+       =========================================== */
+    .reveal {
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity var(--duration) var(--ease-out-expo),
+                    transform var(--duration) var(--ease-out-expo);
+    }
+    .slide.visible .reveal { opacity: 1; transform: translateY(0); }
+    .slide.visible .reveal-1 { transition-delay: 0.05s; }
+    .slide.visible .reveal-2 { transition-delay: 0.15s; }
+    .slide.visible .reveal-3 { transition-delay: 0.25s; }
+    .slide.visible .reveal-4 { transition-delay: 0.35s; }
+    .slide.visible .reveal-5 { transition-delay: 0.45s; }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- ===========================================
+         SLIDE 1 — TITLE
+         =========================================== -->
+    <section class="slide title-slide" data-section="title">
+        <div class="page">
+            <nav class="tabs" aria-label="Sections">
+                <button class="tab" data-section="enterprise" data-target="divider-enterprise">Enterprise</button>
+                <button class="tab" data-section="consumer"   data-target="divider-consumer">Consumer</button>
+                <button class="tab" data-section="controls"   data-target="divider-controls">Controls</button>
+            </nav>
+            <div class="page-inner">
+                <div class="title-eyebrow reveal reveal-1">Internal selection catalog · 2026-05-22</div>
+                <h1 class="title-main reveal reveal-2">Microsoft <em>Build 2026</em><br>Showcase Selection</h1>
+                <p class="title-sub reveal reveal-3">
+                    51 Uno Platform apps under review. One slide each: screenshot, one-line summary, why it could showcase, key tech, and what to clean up first. Use the tabs on the right edge to jump between Enterprise, Consumer, and Controls.
+                </p>
+                <div class="title-meta-row reveal reveal-4">
+                    <div class="title-meta"><strong>15</strong>Enterprise</div>
+                    <div class="title-meta"><strong>28</strong>Consumer</div>
+                    <div class="title-meta"><strong>8</strong>Controls</div>
+                    <div class="title-meta"><strong>50 / 51</strong>have screenshots</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===========================================
+         SECTION DIVIDERS + APP SLIDES
+         Rendered dynamically below.
+         =========================================== -->
+    <main id="deck"></main>
+
+    <!-- ===========================================
+         CLOSING SLIDE — rendered by JS to keep order
+         =========================================== -->
+
+    <div class="keyboard-hint">
+        <kbd>←</kbd><kbd>→</kbd> or <kbd>Space</kbd> · scroll · click tabs
+    </div>
+
+    <script>
+    /* ===========================================
+       APP DATA
+       Source: D:\Matt\Uno-Builds-net10\_catalog\CATALOG.md (2026-05-22)
+       Each entry renders one slide.
+       =========================================== */
+    const ENTERPRISE = [
+        {
+            id: 'claudedash', name: 'ClaudeDash',
+            summary: 'Real-time dashboard for monitoring Claude AI agent swarms, sessions, costs, and MCP server health.',
+            why: [
+                'AI-ops monitoring is squarely in the Build 2026 zeitgeist.',
+                'Visible Claude API + MCP integration story.',
+                '14 mature screenshots give us plenty of demo states.'
+            ],
+            tech: ['.NET 10', 'WASM + Desktop', 'Claude API', 'MCP', 'Live data'],
+            concerns: ['Status: Review — needs a polish pass.', 'Not responsive in code (desktop-feel on tablet).'],
+            badges: ['review', 'medium']
+        },
+        {
+            id: 'composer', name: 'Composer',
+            summary: 'Conversational bootstrapper for Uno Platform projects — describe an app in chat, get a scaffolded project. Enterprise-grade developer tooling.',
+            why: [
+                'AI + Uno tooling is the strongest Build narrative in this inventory.',
+                'Many polished screenshots showing the flow end-to-end.',
+                'Demos a developer experience, not just a UI.'
+            ],
+            tech: ['.NET 10', 'WASM + Desktop', 'Claude API', 'Code generation'],
+            concerns: ['Two parallel trees (workspace + AIbuilds) — pick canonical before stage.', 'Active alignment phase (F1–F4 per AUDIT).'],
+            badges: ['review', 'medium']
+        },
+        {
+            id: 'crmdashboard', name: 'CrmDashboard',
+            summary: 'CRM + sales pipeline dashboard with customer detail drill-down.',
+            why: [
+                'Recognizable enterprise pattern that judges immediately understand.',
+                'Pairs well with QuoteCraft as a small "B2B duo".'
+            ],
+            tech: ['.NET 10', 'Desktop', 'Charts', 'Master/detail'],
+            concerns: ['Only 2 screenshots — capture more views.', 'Generic CRM feel — needs a differentiation angle.'],
+            badges: ['review', 'medium']
+        },
+        {
+            id: 'enterprisedashboard', name: 'EnterpriseDashboard',
+            summary: 'Analytics dashboard with charts, tables, and real-time data feeds — a generic enterprise template.',
+            why: [
+                'Multiple aesthetic variants on hand (mono, terminal, editorial).',
+                'Good baseline "starter dashboard" reference.'
+            ],
+            tech: ['.NET 10', 'Uno.Sdk 6.5.36', 'Desktop', 'Charts', 'Live data'],
+            concerns: ['Generic name and brand — needs identity before stage.', 'Could read as "demo" not "product".'],
+            badges: ['review', 'medium']
+        },
+        {
+            id: 'fieldopspro', name: 'FieldOpsPro',
+            summary: 'Field service dispatch platform with work-order tracking, crew visibility, and a mobile technician view.',
+            why: [
+                '4-target build (Android · iOS · WASM · Desktop) — strong "one codebase" story.',
+                'Mobile + desktop + responsive — checks every cross-platform box.',
+                'Multi-iteration screenshots from Dec 2025 → May 2026 show maturity.'
+            ],
+            tech: ['.NET 10', 'Android · iOS · WASM · Desktop', 'Responsive', 'Maps · dispatch'],
+            concerns: ['Status: Review — verify mobile build still runs.', 'Hard complexity = higher demo-bug risk.'],
+            badges: ['review', 'hard', 'responsive']
+        },
+        {
+            id: 'meridian', name: 'Meridian',
+            summary: 'Desktop stock market dashboard with portfolio tracking and a live watchlist.',
+            why: [
+                'Finance dashboards always demo well — instantly readable.',
+                'Real-time chart story (ships with the Liveline component).'
+            ],
+            tech: ['.NET 10', 'WASM + Desktop', 'Liveline', 'Live data'],
+            concerns: ['Not responsive — desktop only.', 'Screenshots dated March — refresh for stage.'],
+            badges: ['review', 'medium']
+        },
+        {
+            id: 'nexus', name: 'Nexus',
+            summary: 'Industrial SCADA dashboard for real-time manufacturing operations monitoring.',
+            why: [
+                'Industrial / manufacturing vertical Build attendees actually care about.',
+                'Differentiated from typical analytics dashboards.'
+            ],
+            tech: ['.NET 10', 'Desktop', 'SCADA patterns', 'Real-time'],
+            concerns: ['Desktop only — no field-tech mobile story.', 'Status: Review.'],
+            badges: ['review', 'medium']
+        },
+        {
+            id: 'orbital', name: 'Orbital',
+            summary: 'Development environment dashboard for Uno developers with an integrated AI studio.',
+            why: [
+                'Meta angle — Uno app for Uno developers, with AI in it.',
+                'Resonates with Build\'s developer-tool audience.'
+            ],
+            tech: ['.NET 10', 'Desktop', 'AI studio', 'Responsive'],
+            concerns: ['Status: Review.', 'Conceptual overlap with Composer — clarify positioning before stage.'],
+            badges: ['review', 'medium', 'responsive']
+        },
+        {
+            id: 'quotecraft', name: 'QuoteCraft',
+            summary: 'Quoting and invoicing app for contractors and small businesses.',
+            why: [
+                'SMB SaaS pattern — relatable, real workflow.',
+                'Multi-platform including Android.'
+            ],
+            tech: ['.NET 10', 'Android · WASM · Desktop', 'Responsive', 'Forms'],
+            concerns: ['Only 1 screenshot — capture mobile + invoice views.', 'Status: Review.'],
+            badges: ['review', 'medium', 'responsive']
+        },
+        {
+            id: 'schematics', name: 'Schematics',
+            summary: 'Caliper measurement and schematic-tooling app for engineering precision work.',
+            why: [
+                'Niche, technical — visually distinctive vs. dashboards.'
+            ],
+            tech: ['.NET 10', 'Desktop', 'Precision UI'],
+            concerns: ['Only 1 screenshot.', 'Narrow audience — verify Build relevance.', 'Not responsive.'],
+            badges: ['review', 'medium']
+        },
+        {
+            id: 'toolkitbench', name: 'ToolkitBench',
+            summary: 'Reference app demonstrating Uno Toolkit components with signature animations.',
+            why: [
+                'Literal Uno Toolkit showcase — perfect for a "what is in the box" enterprise-readiness segment.',
+                'Useful baseline for partners evaluating component coverage.'
+            ],
+            tech: ['.NET 10', 'WASM + Desktop', 'Uno Toolkit'],
+            concerns: ['Reference app — bench, not product.', 'Only 1 screenshot.'],
+            badges: ['review', 'medium']
+        },
+        {
+            id: 'unoannotation', name: 'unoAnnotation',
+            summary: 'Annotation client/server platform with modern net10 src/ tree (legacy multi-TFM tree also present).',
+            why: [
+                'Client–server architecture — enterprise collaborative-annotation pattern.',
+                'Strong fit for document-review / workflow verticals.'
+            ],
+            tech: ['.NET 10', 'Desktop', 'Client / server', 'Hard'],
+            concerns: ['Legacy tree (225 csproj) inflates repo — clean before showcasing.', 'Status: Review.'],
+            badges: ['review', 'hard']
+        },
+        {
+            id: 'voxelwarehouse', name: 'VoxelWarehouse',
+            summary: 'Isometric voxel spatial editor for inventory and 3D warehouse visualization.',
+            why: [
+                '3D inventory is a fresh enterprise angle — warehouse / logistics vertical.',
+                'Multi-iteration screenshots show real iteration.'
+            ],
+            tech: ['.NET 10', 'WASM + Desktop', '3D · isometric'],
+            concerns: ['Status: Review.', 'Pairs with PO-approval workflow shots — clarify scope.'],
+            badges: ['review', 'medium']
+        },
+        {
+            id: 'vtrack', name: 'vtrack',
+            summary: 'Video analysis and tracking platform with real-time playback and multi-subject tracking.',
+            why: [
+                'Computer vision is hot at Build 2026.',
+                'Real-time video on cross-platform .NET is a strong proof point.',
+                'Multi-platform including mobile.'
+            ],
+            tech: ['.NET 9', 'Android · iOS · WASM · Desktop', 'Responsive', 'Video', 'Tracking'],
+            concerns: ['.NET 9 — upgrade before stage.', 'Status: Review.'],
+            badges: ['review', 'medium', 'responsive']
+        },
+        {
+            id: 'zara', name: 'Zara',
+            summary: 'Fashion e-commerce product showcase with image gallery and filtering.',
+            why: [
+                'One of only 4 Complete-status apps.',
+                'Visually polished — strong "beautiful UI" story.',
+                'Multi-target (4 platforms).'
+            ],
+            tech: ['.NET 10', 'Android · iOS · WASM · Desktop', 'Hard', 'E-commerce'],
+            concerns: ['Not responsive in code — verify each viewport.', 'Only 1 screenshot — capture variety.'],
+            badges: ['complete', 'hard']
+        }
+    ];
+
+    const CONSUMER = [
+        {
+            id: 'adaptiveinput', name: 'AdaptiveInput',
+            summary: 'Demonstrates adaptive input techniques across form factors and devices.',
+            why: ['Literal demo of Uno\'s adaptive / responsive story.', '4-target multi-platform.'],
+            tech: ['.NET 10', 'Android · iOS · WASM · Desktop', 'Responsive', 'Input'],
+            concerns: ['Demo, not full app — frame accordingly.', 'Status: Review.'],
+            badges: ['review', 'medium', 'responsive']
+        },
+        {
+            id: 'ade', name: 'ADE',
+            summary: 'Lightweight token-counting IDE built specifically for AdTokens debugging.',
+            why: ['Niche dev-tool — fits a "built it for myself" narrative.'],
+            tech: ['.NET 9', 'Android · iOS · WASM · Desktop', 'Responsive', 'Editor'],
+            concerns: ['.NET 9 — upgrade.', 'Narrow audience — pair with a broader app.'],
+            badges: ['review', 'medium', 'responsive']
+        },
+        {
+            id: 'agentnotifier', name: 'AgentNotifier',
+            summary: 'Retro CRT-style desktop widget for AI agent status monitoring.',
+            why: ['Distinctive aesthetic — part of the CRT family with Riviera / RivTes.', 'Small AI-ops sidekick demo.'],
+            tech: ['.NET 10', 'Desktop', 'CRT styling'],
+            concerns: ['Easy complexity — feels like a snippet, not a stage app.', 'Only 1 screenshot.'],
+            badges: ['review', 'easy']
+        },
+        {
+            id: 'caffe', name: 'Caffe',
+            summary: 'Coffee brewing companion with responsive multi-layout design (espresso menu, recipe pages).',
+            why: ['Lifestyle / consumer — relatable and friendly.', 'Responsive markers in code — strong "fits any screen" demo.'],
+            tech: ['.NET 10', 'Desktop', 'Responsive', 'Recipe forms'],
+            concerns: ['Status: Review — verify responsive states.', 'Desktop-only TFM despite responsive code.'],
+            badges: ['review', 'medium', 'responsive']
+        },
+        {
+            id: 'ccui', name: 'CCUI',
+            summary: 'Learn-as-you-build mentor app — uses a camera capture UI as the surface, then walks developers through the logic and coaches them while they build.',
+            why: [
+                'Mentor-while-coding angle hits the AI-assisted developer-education narrative head-on.',
+                'Shows the build process itself, not just a finished UI — strong on-stage demo arc.',
+                'Concrete cross-platform device capability (camera) sits underneath the teaching layer.'
+            ],
+            tech: ['.NET 10', 'Android · iOS · WASM · Desktop', 'Camera APIs', 'Learn-as-you-build'],
+            concerns: ['Status: Review — capture screens of the mentor flow, not just the camera UI.', 'Only 1 screenshot — need shots that show the teaching surface to communicate the premise.'],
+            badges: ['review', 'medium']
+        },
+        {
+            id: 'confpass', name: 'ConfPass',
+            summary: 'Cross-platform conference attendee badge with neumorphic styling, light/dark themes, and phone + desktop layouts.',
+            why: [
+                '6-target build (Android · iOS · macCatalyst · Win · WASM · Desktop) — record cross-platform spread.',
+                'Direct fit: a conference badge demo at a conference.'
+            ],
+            tech: ['.NET 10', '6 targets incl. macCatalyst', 'Neumorphic'],
+            concerns: ['Not responsive in code (uses per-target fixed layouts).', 'Status: Review.'],
+            badges: ['review', 'medium']
+        },
+        {
+            id: 'fibonaccisphere', name: 'FibonacciSphere',
+            summary: 'Interactive 3D Fibonacci sphere visualization with animation across 4 platforms.',
+            why: [
+                'Complete status (1 of only 4).',
+                'Visually striking — works as a rendering proof point.',
+                '4 platforms including mobile.'
+            ],
+            tech: ['.NET 10', 'Android · iOS · WASM · Desktop', '3D rendering'],
+            concerns: ['Only 1 screenshot — capture in motion (video?).', 'Easy complexity — pair with a bigger app.'],
+            badges: ['complete', 'easy']
+        },
+        {
+            id: 'formaespresso', name: 'FormaEspresso',
+            summary: 'Espresso recipe tracker with a four-expressions UI and form management.',
+            why: ['Build fixes shipped recently (50 errors cleared) — fresh and working.'],
+            tech: ['.NET 10', 'Android · Desktop', 'Forms'],
+            concerns: ['Status: Review — re-verify Android build.', 'Overlaps with Caffe (coffee category) — pick one.'],
+            badges: ['review', 'medium']
+        },
+        {
+            id: 'freewriteuno', name: 'FreewriteUno',
+            summary: 'Distraction-free writing editor with timer and session-based entry history.',
+            why: ['Clean, focused UI — visually calm, contrasts with the dashboards.', 'Multi-platform including Win 10.26100.'],
+            tech: ['.NET 10', 'Android · Win10.26100 · Desktop', 'Responsive', 'Editor'],
+            concerns: ['Easy complexity.', 'Only 2 screenshots.'],
+            badges: ['review', 'easy', 'responsive']
+        },
+        {
+            id: 'friendsonar', name: 'FriendSonar',
+            summary: 'Location-based friend radar showing nearby contacts with dynamic range adjustment.',
+            why: ['Novel UX (radar dial) — visually distinctive.', 'Multi-iteration screenshots show maturity.'],
+            tech: ['.NET 10', 'Android · Desktop', 'Responsive', 'Location'],
+            concerns: ['Status: Review.', 'Privacy framing needed if shown publicly.'],
+            badges: ['review', 'medium', 'responsive']
+        },
+        {
+            id: 'gaintracker', name: 'GainTracker',
+            summary: 'Personal fitness / gains tracker with calorie dial, training log, and weight progress.',
+            why: ['Quantified-self category — relatable.', 'Hot-reload demo material (multiple recent iterations).'],
+            tech: ['.NET 10', 'Android · Desktop', 'Forms'],
+            concerns: ['Easy complexity.', 'Naming inconsistency in screenshots (some say "chefs-app").'],
+            badges: ['review', 'easy']
+        },
+        {
+            id: 'infiniteimage', name: 'InfiniteImage',
+            summary: '3D infinite image sphere viewer with interactive gesture controls.',
+            why: ['Gesture + 3D combo — strong visual demo.'],
+            tech: ['.NET 10', 'Android · Desktop · WASM', '3D · gestures'],
+            concerns: ['Only 1 screenshot — capture in motion.', 'Not responsive.'],
+            badges: ['review', 'medium']
+        },
+        {
+            id: 'kineticsculptor', name: 'KineticSculptor',
+            summary: 'Interactive 3D sculpture creation canvas powered by SkiaSharp.',
+            why: ['SkiaSharp showcase — Skia is a hot cross-platform rendering topic.'],
+            tech: ['.NET 9', 'WASM + Desktop', 'SkiaSharp', 'Hard'],
+            concerns: ['.NET 9 — upgrade.', 'Status: Review — perf check on WASM.'],
+            badges: ['review', 'hard']
+        },
+        {
+            id: 'liquidmorph', name: 'liquidMorph',
+            summary: 'Animated liquid morphing transition effects — a pure visual demo.',
+            why: ['Pure motion — short, impressive interstitial.'],
+            tech: ['.NET 10', 'Desktop', 'Animation'],
+            concerns: ['Easy complexity — interstitial only.', 'Only 1 screenshot — needs video.'],
+            badges: ['review', 'easy']
+        },
+        {
+            id: 'matrix', name: 'matrix',
+            summary: 'Matrix-themed navigation demo with red/blue pill choices and rain effect.',
+            why: ['Recognizable cultural reference — instant attention.'],
+            tech: ['.NET 10', 'Uno.Sdk 6.5.36', 'Android · WASM · Desktop', 'Canvas FX'],
+            concerns: ['Pure novelty — frame as interstitial, not feature.', 'Status: Review.'],
+            badges: ['review', 'easy']
+        },
+        {
+            id: 'msn', name: 'msn',
+            summary: 'MSN Messenger clone with animated gradient background and full classic UI.',
+            why: [
+                'Complete status.',
+                'Nostalgia angle works well on stage (pair with WinampClassic).',
+                'Hard complexity — real engineering story.'
+            ],
+            tech: ['.NET 10', 'Uno.Sdk 6.5.36', 'Desktop', 'Animation', 'Retro UI'],
+            concerns: ['Desktop only.', 'Trademark / IP optics — review legal before any public demo.'],
+            badges: ['complete', 'hard']
+        },
+        {
+            id: 'msyoutube', name: 'MSYouTube',
+            summary: 'YouTube-style streaming app with featured content and personalized recommendations.',
+            why: [
+                'Familiar UX template — easy to follow on stage.',
+                'Responsive code markers.',
+                'Recent audit-pass cleanup (Uno.Sdk 6.5.36, dead-code removed).'
+            ],
+            tech: ['.NET 10', 'WASM + Desktop', 'Responsive', 'Material (teal override)'],
+            concerns: ['Trademark optics — YouTube branding (rename before public demo).', 'Status: Review.'],
+            badges: ['review', 'medium', 'responsive']
+        },
+        {
+            id: 'olea', name: 'Olea',
+            summary: 'Olive oil tasting journal with a flavor wheel and vineyard exploration.',
+            why: ['Lifestyle / sensory category.', 'Flavor wheel = visually distinctive custom control.'],
+            tech: ['.NET 10', 'Desktop', 'Custom wheel'],
+            concerns: ['Screenshots live in Extra samples/ — relocate to Olea/.', 'Desktop only.', 'Status: Review.'],
+            badges: ['review', 'medium']
+        },
+        {
+            id: 'pens', name: 'Pens',
+            summary: 'Ice hockey team management app for roster tracking and equipment logging.',
+            why: ['Sports vertical.', 'Regional Montreal flavor.'],
+            tech: ['.NET 9', 'Android · Desktop', 'Responsive', 'Lists'],
+            concerns: ['.NET 9 — upgrade.', 'Easy complexity.', 'Team name in shot — brand framing.'],
+            badges: ['review', 'easy', 'responsive']
+        },
+        {
+            id: 'rivtes', name: 'Riviera & RivTes',
+            summary: 'CRT-phosphor design family — Riviera (smart home control) and RivTes (vehicle telemetry + climate). Same aesthetic, two verticals.',
+            why: [
+                'Strongest visual signature in the inventory — instantly recognizable on stage.',
+                'Two concrete verticals (smart home + automotive) under one design language.',
+                'Family with AgentNotifier — a "CRT showcase" segment writes itself.'
+            ],
+            tech: ['.NET 10', 'Android · Win10.26100 · Desktop', 'Responsive (RivTes)', 'CRT styling'],
+            concerns: ['Hero shots and filenames are swapped between the two — verify which app is in each shot before stage.', 'Only 1 screenshot per app — capture more states.', 'Riviera is desktop-only; RivTes adds Android + Win10.26100.'],
+            badges: ['review', 'medium', 'responsive']
+        },
+        {
+            id: 'sweather', name: 'Sweather',
+            summary: 'Weather app with outfit-by-temperature recommendations, hourly forecast, and location search.',
+            why: [
+                'Outfit-by-weather is a fresh twist on a generic genre.',
+                'Multiple iterations (Feb + May screenshots).',
+                'Strong responsive proof.'
+            ],
+            tech: ['.NET 10', 'Android · WASM · Desktop', 'Responsive', 'Weather APIs'],
+            concerns: ['Easy complexity — strong demo but not a deep tech story.'],
+            badges: ['review', 'easy', 'responsive']
+        },
+        {
+            id: 'thermostat', name: 'Thermostat',
+            summary: 'Thermostat control interface with an indoor dial and smart-home temperature controls.',
+            why: ['Complete status (1 of only 4).', 'Small but polished — fits a "great control" segment.'],
+            tech: ['.NET 9', 'Android · Desktop', 'Responsive', 'Dial'],
+            concerns: ['.NET 9 — upgrade.', 'Only 1 screenshot.'],
+            badges: ['complete', 'easy', 'responsive']
+        },
+        {
+            id: 'typelab', name: 'TypeLab',
+            summary: 'Typography lab pinned to SkiaSharp 4 preview — SKMesh territory (vertex shaders, GPU mesh primitive).',
+            why: [
+                'SkiaSharp 4 SKMesh is genuinely novel — strong technical talk material.',
+                'Distinctive visual results.',
+                '5 screenshots ready to go.'
+            ],
+            tech: ['.NET 10', 'WASM + Desktop', 'SkiaSharp 4 preview', 'Uno.Sdk 6.6.0-dev.208', 'SKMesh'],
+            concerns: ['Preview SDK pin — fragile; document version lock.', 'Status: Review.'],
+            badges: ['review', 'medium']
+        },
+        {
+            id: 'unoorbit', name: 'UnoOrbit',
+            summary: 'Faithful C# + XAML rebuild of an interactive solar system with real-time orbital mechanics, zoom/pan, and planet panel.',
+            why: [
+                'Stunning visual — space / physics demos always read well on stage.',
+                '4-target multi-platform (Android · iOS · WASM · Desktop).',
+                'Physics simulation in Uno is an unusual + memorable angle.'
+            ],
+            tech: ['.NET 10', 'Android · iOS · WASM · Desktop', 'Physics sim', 'Real-time'],
+            concerns: ['GitHub-only — not cloned in this workspace; clone + build before scheduling.', 'Status: Review — verify mobile builds against the remote csproj.'],
+            badges: ['review', 'medium', 'remote']
+        },
+        {
+            id: 'unovox', name: 'UnoVox',
+            summary: '3D voxel editor with webcam hand tracking and SkiaSharp rendering.',
+            why: [
+                'Hand tracking + 3D voxel + SkiaSharp = strongest "wow" app in the inventory.',
+                'Complete status.',
+                'Hard complexity = real engineering story.'
+            ],
+            tech: ['.NET 10', 'Desktop', 'SkiaSharp', 'Webcam · hand tracking'],
+            concerns: ['Desktop only — limits cross-platform pitch.', 'Only 1 screenshot — capture more states + video.'],
+            badges: ['complete', 'hard']
+        },
+        {
+            id: 'unowallet', name: 'UnoWallet',
+            summary: 'Financial wallet tracking transactions, balance, Mastercard payments, and spending analytics.',
+            why: ['Finance / payments vertical.', 'Recent asset fixes — fresh state.'],
+            tech: ['.NET 9', 'Android · Desktop', 'Charts'],
+            concerns: ['.NET 9 — upgrade.', 'Mastercard branding in shot — review legal.', 'Not responsive.'],
+            badges: ['review', 'medium']
+        },
+        {
+            id: 'winampclassic', name: 'WinampClassic',
+            summary: 'Nostalgic Winamp-style music player with classic UI and equalizer.',
+            why: ['Complete status.', 'Nostalgia hook (pair with msn).', 'Hard complexity.'],
+            tech: ['.NET 10', 'Desktop', 'Media playback', 'Skinning'],
+            concerns: ['Trademark optics — Winamp name (rename before public demo).', 'Desktop only.', 'Only 1 screenshot.'],
+            badges: ['complete', 'hard']
+        },
+        {
+            id: 'yul', name: 'YUL',
+            summary: 'Airline boarding pass notification demo with QR code generation.',
+            why: ['Concrete real-world artifact (boarding pass).', 'QR + notifications = device-capability story.'],
+            tech: ['.NET 9', 'Android · Desktop', 'Responsive', 'QR codes'],
+            concerns: ['.NET 9 — upgrade.', '"YUL" = Montreal airport code — niche reference.'],
+            badges: ['review', 'medium', 'responsive']
+        }
+    ];
+
+    const CONTROLS = [
+        {
+            id: 'depthcard', name: 'DepthCard',
+            summary: 'Interactive 3D card component with depth and parallax — modern hover-tilt UI.',
+            why: ['Complete status.', 'Visually distinctive micro-component — controls showcase material.'],
+            tech: ['.NET 9', 'Desktop', '3D · parallax'],
+            concerns: ['.NET 9 — upgrade.', 'Single control — frame as part of a gallery.'],
+            badges: ['complete', 'easy']
+        },
+        {
+            id: 'dimmerdial', name: 'dimmerdial',
+            summary: 'Dimmer-dial parametric control demo.',
+            why: ['Useful for smart-home / lighting control showcases.'],
+            tech: ['.NET 10', 'Desktop', 'Dial control'],
+            concerns: ['NO SCREENSHOT — capture before showcase.', 'Snapshot of PrecisionDial — verify canonical.'],
+            badges: ['review', 'easy'], noShot: true
+        },
+        {
+            id: 'horizontalcalendar', name: 'HorizontalCalendar',
+            summary: 'Horizontal date picker control with event calendar display and scheduling.',
+            why: ['Reusable control — could go in a Toolkit-style showcase.'],
+            tech: ['.NET 9', 'Android · WASM · Desktop', 'Date picker'],
+            concerns: ['.NET 9 — upgrade.', 'Only 1 screenshot — December dates only.'],
+            badges: ['review', 'easy']
+        },
+        {
+            id: 'listhold', name: 'listhold',
+            summary: 'Reusable list-cell component with a press-and-hold reveal interaction.',
+            why: [
+                'Distinctive gesture-driven control — fits a curated component-gallery segment.',
+                'Useful as an "attention to detail" beat alongside DepthCard and radial-action-menu.'
+            ],
+            tech: ['.NET 10', 'Desktop', 'Gestures'],
+            concerns: ['Single-interaction component — frame as part of a gallery.'],
+            badges: ['review', 'easy']
+        },
+        {
+            id: 'liveline', name: 'Liveline.Demo',
+            summary: 'Real-time line chart component (Library OutputType; live demo embedded in Meridian).',
+            why: ['Real-time chart = enterprise dashboard foundation; ships inside Meridian.'],
+            tech: ['.NET 10', 'Library', 'WASM + Desktop', 'Real-time charts'],
+            concerns: ['Library — show via Meridian, not standalone.', 'Only 1 screenshot.'],
+            badges: ['review', 'medium']
+        },
+        {
+            id: 'precisiondial', name: 'PrecisionDial',
+            summary: 'Parametric rotary control with dial value input and radial menu variant.',
+            why: ['Multi-platform (4 targets) for a single control — strong reusability story.'],
+            tech: ['.NET 10', 'Android · iOS · WASM · Desktop', 'Rotary'],
+            concerns: ['Single control — pair with sibling radial-action-menu.', 'Status: Review.'],
+            badges: ['review', 'medium']
+        },
+        {
+            id: 'radialactionmenu', name: 'radial-action-menu',
+            summary: 'Floating action button with radial menu deployment.',
+            why: ['Complete status.', 'Common pattern done well — useful Toolkit candidate.'],
+            tech: ['.NET 9', 'Android · Desktop', 'FAB · radial'],
+            concerns: ['.NET 9 — upgrade.', 'Only 1 screenshot.'],
+            badges: ['complete', 'medium']
+        },
+        {
+            id: 'salesheatmap', name: 'SalesHeatmap',
+            summary: 'Sales metrics and performance analytics widget with heatmap visualization across 4 platforms (formerly two folders — SalesDashboard + SalesHeatmap — now consolidated as the same csproj).',
+            why: [
+                'Heatmap visualization stands out vs. bar / line charts.',
+                'Multi-target (Android · iOS · WASM · Desktop) for a single embeddable widget.'
+            ],
+            tech: ['.NET 10', 'Android · iOS · WASM · Desktop', 'Heatmap'],
+            concerns: ['Two folders still on disk (SalesDashboard / SalesHeatmap) — delete the stale one before stage.', 'Not responsive per code — verify across viewports.'],
+            badges: ['review', 'medium']
+        }
+    ];
+
+    const SECTIONS = [
+        {
+            key: 'enterprise',
+            label: 'Enterprise',
+            count: ENTERPRISE.length,
+            apps: ENTERPRISE,
+            color: 'var(--tab-enterprise)',
+            colorSoft: 'var(--tab-enterprise-soft)',
+            blurb: 'B2B and data-heavy apps — dashboards, CRM, field ops, finance, industrial. Strongest signal for "Uno scales to real enterprise software".'
+        },
+        {
+            key: 'consumer',
+            label: 'Consumer',
+            count: CONSUMER.length,
+            apps: CONSUMER,
+            color: 'var(--tab-consumer)',
+            colorSoft: 'var(--tab-consumer-soft)',
+            blurb: 'Creative tools, samples, demos, and end-user-facing experiences. Best material for visual moments, lifestyle verticals, and cross-platform reach.'
+        },
+        {
+            key: 'controls',
+            label: 'Controls',
+            count: CONTROLS.length,
+            apps: CONTROLS,
+            color: 'var(--tab-controls)',
+            colorSoft: 'var(--tab-controls-soft)',
+            blurb: 'Single-purpose reusable UI controls and widgets. Show as a curated component-gallery segment rather than individual stage time.'
+        }
+    ];
+
+    /* ===========================================
+       RENDERERS
+       =========================================== */
+    function tabsHTML(activeSection) {
+        return SECTIONS.map(s =>
+            `<button class="tab${s.key === activeSection ? ' active' : ''}" data-section="${s.key}" data-target="divider-${s.key}">${s.label}</button>`
+        ).join('');
+    }
+
+    function badgesHTML(badges) {
+        const labels = {
+            complete: 'Complete',
+            review: 'Review',
+            inprogress: 'In Progress',
+            easy: 'Easy',
+            medium: 'Medium',
+            hard: 'Hard',
+            responsive: 'Responsive',
+            external: 'External',
+            remote: 'Remote-only'
+        };
+        const cls = (b) => {
+            if (b === 'complete' || b === 'review' || b === 'inprogress')
+                return 'badge status-' + (b === 'inprogress' ? 'inprogress' : b);
+            if (b === 'easy' || b === 'medium' || b === 'hard')
+                return 'badge complexity-' + b;
+            return 'badge ' + b;
+        };
+        return badges.map(b => `<span class="${cls(b)}">${labels[b] || b}</span>`).join('');
+    }
+
+    function appSlideHTML(app, section, indexInSection) {
+        const accent = section.color;
+        const shot = app.noShot
+            ? `<div class="app-shot placeholder reveal reveal-2" aria-label="No screenshot">
+                 <div class="ph-icon">— ⏳ —</div>
+                 <div class="ph-text">No screenshot yet</div>
+                 <div class="ph-sub">Capture before any showcase decision.</div>
+               </div>`
+            : `<div class="app-shot reveal reveal-2">
+                 <img src="BUILD-2026-SELECTION-assets/${app.id}.png" alt="${app.name} screenshot" loading="lazy" decoding="async">
+               </div>`;
+
+        return `
+        <section class="slide app" data-section="${section.key}" data-app="${app.id}"
+                 style="--accent: ${accent};">
+            <div class="page">
+                <nav class="tabs" aria-label="Sections">${tabsHTML(section.key)}</nav>
+                <div class="page-inner">
+                    <header class="app-header">
+                        <div class="app-meta-row reveal reveal-1">
+                            <span class="app-eyebrow">
+                                <span class="dot"></span>${section.label}
+                            </span>
+                            <span class="app-counter">${String(indexInSection + 1).padStart(2,'0')} / ${String(section.count).padStart(2,'0')}</span>
+                        </div>
+                        <div class="app-name-row reveal reveal-1">
+                            <h2 class="app-name">${app.name}</h2>
+                            <div class="app-badges">${badgesHTML(app.badges)}</div>
+                        </div>
+                    </header>
+                    <div class="app-body">
+                        ${shot}
+                        <div class="app-text reveal reveal-3">
+                            <p class="app-summary">${app.summary}</p>
+                            <div class="field">
+                                <div class="field-label">Why showcase</div>
+                                <ul>${app.why.map(w => `<li>${w}</li>`).join('')}</ul>
+                            </div>
+                            <div class="field">
+                                <div class="field-label">Key tech</div>
+                                <div class="chip-row">${app.tech.map(t => `<span class="chip">${t}</span>`).join('')}</div>
+                            </div>
+                            <div class="field concerns">
+                                <div class="field-label">Concerns / cleanup</div>
+                                <ul>${app.concerns.map(c => `<li>${c}</li>`).join('')}</ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>`;
+    }
+
+    function dividerSlideHTML(section) {
+        return `
+        <section class="slide divider" data-section="${section.key}" id="divider-${section.key}"
+                 style="--accent: ${section.color};">
+            <div class="page">
+                <nav class="tabs" aria-label="Sections">${tabsHTML(section.key)}</nav>
+                <div class="page-inner">
+                    <div class="divider-swatch reveal reveal-1" style="background: ${section.color};"></div>
+                    <div class="divider-eyebrow reveal reveal-1">Section · ${SECTIONS.findIndex(s => s.key === section.key) + 1} / ${SECTIONS.length}</div>
+                    <h2 class="divider-title reveal reveal-2">${section.label}</h2>
+                    <div class="divider-count reveal reveal-3">${section.count} apps</div>
+                    <p class="divider-desc reveal reveal-4">${section.blurb}</p>
+                </div>
+            </div>
+        </section>`;
+    }
+
+    function closingSlideHTML() {
+        const allApps = [...ENTERPRISE, ...CONSUMER, ...CONTROLS];
+        const total = allApps.length;
+        const complete = allApps.filter(a => a.badges.includes('complete')).length;
+        const noShot = allApps.filter(a => a.noShot).length;
+        const responsive = allApps.filter(a => a.badges.includes('responsive')).length;
+        const noShotList = allApps.filter(a => a.noShot).map(a => a.name);
+        const completeList = allApps.filter(a => a.badges.includes('complete')).map(a => a.name);
+
+        return `
+        <section class="slide closing" data-section="closing">
+            <div class="page">
+                <nav class="tabs" aria-label="Sections">${tabsHTML('closing')}</nav>
+                <div class="page-inner">
+                    <div class="title-eyebrow reveal reveal-1">Wrap · what to decide next</div>
+                    <h2 class="divider-title reveal reveal-2" style="font-size: clamp(2rem, 5vw, 3.6rem);">Selection scorecard</h2>
+
+                    <div class="closing-grid reveal reveal-3">
+                        <div class="stat"><div class="stat-num">${total}</div><div class="stat-label">Apps catalogued</div></div>
+                        <div class="stat"><div class="stat-num">${complete}</div><div class="stat-label">Complete status</div></div>
+                        <div class="stat"><div class="stat-num">${responsive}</div><div class="stat-label">Responsive (code-evidenced)</div></div>
+                        <div class="stat"><div class="stat-num">${noShot}</div><div class="stat-label">Missing screenshots</div></div>
+                    </div>
+
+                    <div class="closing-list reveal reveal-4">
+                        <div class="field">
+                            <div class="field-label">Complete-status candidates (strongest "ready" pile)</div>
+                            <ul>${completeList.map(n => `<li>${n}</li>`).join('')}</ul>
+                        </div>
+                    </div>
+
+                    <div class="closing-list reveal reveal-5">
+                        <div class="field concerns">
+                            <div class="field-label">Capture screenshots before final selection</div>
+                            <ul>${noShotList.map(n => `<li>${n}</li>`).join('')}</ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>`;
+    }
+
+    /* ===========================================
+       BUILD DECK
+       =========================================== */
+    function buildDeck() {
+        const deck = document.getElementById('deck');
+        let html = '';
+        for (const section of SECTIONS) {
+            html += dividerSlideHTML(section);
+            section.apps.forEach((app, i) => {
+                html += appSlideHTML(app, section, i);
+            });
+        }
+        html += closingSlideHTML();
+        deck.insertAdjacentHTML('beforeend', html);
+    }
+
+    /* ===========================================
+       PRESENTATION CONTROLLER
+       =========================================== */
+    class SlidePresentation {
+        constructor() {
+            this.slides = Array.from(document.querySelectorAll('.slide'));
+            this.currentIndex = 0;
+            this.progressBar = document.getElementById('progressBar');
+            this.setupIntersectionObserver();
+            this.setupKeyboardNav();
+            this.setupTabClicks();
+            this.setupProgressBar();
+        }
+
+        setupIntersectionObserver() {
+            const obs = new IntersectionObserver((entries) => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) {
+                        e.target.classList.add('visible');
+                        this.currentIndex = this.slides.indexOf(e.target);
+                        this.updateProgress();
+                    }
+                });
+            }, { threshold: 0.5 });
+            this.slides.forEach(s => obs.observe(s));
+        }
+
+        setupKeyboardNav() {
+            document.addEventListener('keydown', (e) => {
+                const tag = (e.target.tagName || '').toLowerCase();
+                if (tag === 'input' || tag === 'textarea') return;
+                if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+                    e.preventDefault();
+                    this.goTo(this.currentIndex + 1);
+                } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') {
+                    e.preventDefault();
+                    this.goTo(this.currentIndex - 1);
+                } else if (e.key === 'Home') {
+                    e.preventDefault();
+                    this.goTo(0);
+                } else if (e.key === 'End') {
+                    e.preventDefault();
+                    this.goTo(this.slides.length - 1);
+                }
+            });
+        }
+
+        setupTabClicks() {
+            document.addEventListener('click', (e) => {
+                const tab = e.target.closest('.tab[data-target]');
+                if (!tab) return;
+                const id = tab.dataset.target;
+                const target = document.getElementById(id);
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        }
+
+        setupProgressBar() {
+            this.updateProgress();
+        }
+
+        updateProgress() {
+            const pct = ((this.currentIndex + 1) / this.slides.length) * 100;
+            this.progressBar.style.width = pct + '%';
+        }
+
+        goTo(index) {
+            const i = Math.max(0, Math.min(this.slides.length - 1, index));
+            this.slides[i].scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    /* Init after the deck is built */
+    buildDeck();
+    new SlidePresentation();
+    </script>
+</body>
+</html>
